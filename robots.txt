@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://electionprojections.github.io/sitemap.xml
+Sitemap: https://parliamentcounts.github.io/sitemap.xml
