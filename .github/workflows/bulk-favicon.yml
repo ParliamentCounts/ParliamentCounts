@@ -1,0 +1,56 @@
+
+name: Add favicon to all pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  add-favicon:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Add favicon to HTML pages
+        run: |
+          python3 <<'PY'
+          from pathlib import Path
+          import re
+
+          favicon = '<link rel="icon" type="image/png" href="/ParliamentCounts/profile%20pic.png">'
+
+          count = 0
+
+          for path in Path('.').rglob('*.html'):
+              if '.git' in path.parts:
+                  continue
+
+              content = path.read_text(encoding='utf-8')
+
+              if re.search(r'<link[^>]+rel=["\'](?:shortcut )?icon["\']', content, re.I):
+                  continue
+
+              if re.search(r'</head>', content, re.I):
+                  content = re.sub(r'</head>', favicon + '\n</head>', content, count=1, flags=re.I)
+                  path.write_text(content, encoding='utf-8')
+                  count += 1
+
+          print(f"Added favicon to {count} HTML files.")
+          PY
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add '*.html'
+          git add .
+          if ! git diff --cached --quiet; then
+            git commit -m "Add favicon to all HTML pages"
+            git push
+          else
+            echo "No changes needed."
+          fi
