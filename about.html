@@ -1,29 +1,32 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
     <style>
-        /* Basic reset and font styling */
+        /* Dark mode website styling */
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             margin: 0;
             padding: 0;
-            background-color: #f6f8fa;
-            color: #24292f;
+            background-color: #080e19;
+            color: #edf5ff;
         }
 
-        /* The Navigation Bar container */
         .navbar {
-            background-color: #24292f; /* GitHub dark gray */
+            background-color: #101c2d;
             display: flex;
             align-items: center;
             padding: 0 20px;
             height: 60px;
+            border-bottom: 1px solid #1c3049;
         }
 
-        /* Site Title / Brand */
         .nav-logo {
             color: white;
             font-weight: bold;
@@ -32,7 +35,6 @@
             margin-right: 40px;
         }
 
-        /* Navigation Links Menu */
         .nav-links {
             display: flex;
             list-style: none;
@@ -42,175 +44,141 @@
         }
 
         .nav-links a {
-            color: #adbac7;
+            color: #a9bfd5;
             text-decoration: none;
             font-size: 0.95rem;
             transition: color 0.2s;
         }
 
         .nav-links a:hover {
-            color: white;
+            color: #55aaff;
         }
 
-        /* Application Container Area */
         .app-container {
-            max-width: 1400px; /* Wider container to comfortably fit election maps and sidebars */
+            max-width: 1400px;
             margin: 30px auto;
             padding: 0 20px;
         }
+
+        /* Social media links */
+        .pc-social-links {
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .pc-social-link {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 17px 20px;
+            background: #101c2d;
+            border: 1px solid #1c3049;
+            border-radius: 13px;
+            text-decoration: none;
+            color: #edf5ff;
+            transition: all 0.25s ease;
+        }
+
+        .pc-social-link:hover {
+            background: #142b46;
+            border-color: #398bdf;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(35, 126, 215, 0.15);
+        }
+
+        .pc-social-icon {
+            width: 32px;
+            font-size: 22px;
+            color: #55aaff;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .pc-bluesky-icon {
+            width: 23px;
+            height: 23px;
+            object-fit: contain;
+        }
+
+        .pc-social-title {
+            flex: 1;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .pc-social-arrow {
+            color: #477ba9;
+            font-size: 13px;
+            transition: transform 0.25s ease;
+        }
+
+        .pc-social-link:hover .pc-social-arrow {
+            color: #55aaff;
+            transform: translate(3px, -3px);
+        }
+
+        @media (max-width: 600px) {
+            .pc-social-links {
+                max-width: 100%;
+            }
+        }
     </style>
-<!-- GoatCounter Analytics -->
+
+    <!-- GoatCounter Analytics -->
     <script data-goatcounter="https://parliamentcounts.goatcounter.com/count"
             async src="//gc.zgo.at/count.js"></script>
 </head>
+
 <body>
 
-    <!-- 1. Shared Global Navigation Component -->
     <nav class="navbar" id="global-nav"></nav>
 
-    <!-- 2. Application Wrapper Content Zone -->
     <div class="app-container">
 
-        <!-- ============================================================= -->
-        <!-- START PASTING HERE -->
-        <!-- ============================================================= -->
-        
-Welcome! Please enjoy the models.
+        <div class="pc-social-links">
 
-Follow Parliament Counts on your social media app of choice:
+            <a href="https://www.facebook.com/profile.php?id=61594472574040"
+               class="pc-social-link"
+               target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-facebook pc-social-icon"></i>
+                <span class="pc-social-title">Facebook</span>
+                <i class="fa-solid fa-arrow-up-right-from-square pc-social-arrow"></i>
+            </a>
 
-        
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Find Me</title>
+            <a href="https://bsky.app/profile/parliamentcounts.bsky.social"
+               class="pc-social-link"
+               target="_blank" rel="noopener noreferrer">
+                <img src="https://cdn.simpleicons.org/bluesky/55AAFF"
+                     class="pc-bluesky-icon"
+                     alt="Bluesky">
+                <span class="pc-social-title">Bluesky</span>
+                <i class="fa-solid fa-arrow-up-right-from-square pc-social-arrow"></i>
+            </a>
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+            <a href="https://www.instagram.com/parliamentcounts"
+               class="pc-social-link"
+               target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-instagram pc-social-icon"></i>
+                <span class="pc-social-title">Instagram</span>
+                <i class="fa-solid fa-arrow-up-right-from-square pc-social-arrow"></i>
+            </a>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+            <a href="https://www.threads.com/@parliamentcounts"
+               class="pc-social-link"
+               target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-threads pc-social-icon"></i>
+                <span class="pc-social-title">Threads</span>
+                <i class="fa-solid fa-arrow-up-right-from-square pc-social-arrow"></i>
+            </a>
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    min-height: 100vh;
-    background: linear-gradient(145deg, #050a12, #0c1627, #050a12);
-    font-family: 'Inter', sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 30px 20px;
-}
-
-.container {
-    width: 100%;
-    max-width: 420px;
-}
-
-.links {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
-.social-link {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    padding: 19px 22px;
-    background: #101c2d;
-    border: 1px solid #1c3049;
-    border-radius: 13px;
-    text-decoration: none;
-    color: #edf5ff;
-    transition: all 0.25s ease;
-}
-
-.social-link:hover {
-    background: #142b46;
-    border-color: #398bdf;
-    transform: translateY(-3px);
-    box-shadow: 0 6px 20px rgba(35, 126, 215, 0.15);
-}
-
-.icon {
-    width: 34px;
-    font-size: 22px;
-    color: #55aaff;
-    text-align: center;
-}
-
-.link-title {
-    flex: 1;
-    font-size: 16px;
-    font-weight: 600;
-}
-
-.arrow {
-    color: #477ba9;
-    font-size: 14px;
-    transition: transform 0.25s ease;
-}
-
-.social-link:hover .arrow {
-    color: #55aaff;
-    transform: translate(3px, -3px);
-}
-
-</style>
-</head>
-
-<body>
-
-<div class="container">
-
-    <div class="links">
-
-        <a href="https://www.facebook.com/profile.php?id=61594472574040" class="social-link" target="_blank" rel="noopener noreferrer">
-            <i class="fa-brands fa-facebook icon"></i>
-            <span class="link-title">Facebook</span>
-            <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
-        </a>
-
-        <a href="https://bsky.app/profile/parliamentcounts.bsky.social" class="social-link" target="_blank" rel="noopener noreferrer">
-            <i class="fa-brands fa-bluesky icon"></i>
-            <span class="link-title">Bluesky</span>
-            <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
-        </a>
-
-        <a href="https://www.instagram.com/parliamentcounts" class="social-link" target="_blank" rel="noopener noreferrer">
-            <i class="fa-brands fa-instagram icon"></i>
-            <span class="link-title">Instagram</span>
-            <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
-        </a>
-
-        <a href="https://www.threads.com/@parliamentcounts" class="social-link" target="_blank" rel="noopener noreferrer">
-            <i class="fa-brands fa-threads icon"></i>
-            <span class="link-title">Threads</span>
-            <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
-        </a>
+        </div>
 
     </div>
 
-</div>
-
-</body>
-</html>
-
-
-        <!-- ============================================================= -->
-        <!-- END PASTING HERE -->
-        <!-- ============================================================= -->
-
-    </div>
-
-    <!-- 3. Dynamic Injection Engine Script -->
     <script>
         fetch('navbar.html')
             .then(response => response.text())
