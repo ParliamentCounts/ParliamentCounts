@@ -9,22 +9,22 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <style>
-        /* Dark mode website styling */
+        /* Dark mode */
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             margin: 0;
             padding: 0;
             background-color: #080e19;
-            color: #edf5ff;
+            color: #ffffff;
         }
 
+        /* Navigation */
         .navbar {
-            background-color: #101c2d;
+            background-color: #24292f;
             display: flex;
             align-items: center;
             padding: 0 20px;
             height: 60px;
-            border-bottom: 1px solid #1c3049;
         }
 
         .nav-logo {
@@ -44,32 +44,39 @@
         }
 
         .nav-links a {
-            color: #a9bfd5;
+            color: #adbac7;
             text-decoration: none;
             font-size: 0.95rem;
             transition: color 0.2s;
         }
 
         .nav-links a:hover {
-            color: #55aaff;
+            color: white;
         }
 
+        /* Main content */
         .app-container {
             max-width: 1400px;
             margin: 30px auto;
             padding: 0 20px;
+            color: #ffffff;
         }
 
-        /* Social media links */
+        .pc-intro {
+            color: #ffffff;
+            margin-bottom: 22px;
+            line-height: 1.6;
+        }
+
         .pc-social-links {
             width: 100%;
             max-width: 400px;
-            margin-left: auto;
             display: flex;
             flex-direction: column;
             gap: 13px;
         }
 
+        /* Social media cards */
         .pc-social-link {
             display: flex;
             align-items: center;
@@ -135,10 +142,18 @@
 
 <body>
 
+    <!-- Navigation -->
     <nav class="navbar" id="global-nav"></nav>
 
+    <!-- Main content -->
     <div class="app-container">
 
+        <div class="pc-intro">
+            <p>Welcome! Please enjoy the models.</p>
+            <p>Follow Parliament Counts on your social media app of choice:</p>
+        </div>
+
+        <!-- Social media links -->
         <div class="pc-social-links">
 
             <a href="https://www.facebook.com/profile.php?id=61594472574040"
@@ -176,9 +191,9 @@
             </a>
 
         </div>
-
     </div>
 
+    <!-- Navigation injection -->
     <script>
         fetch('navbar.html')
             .then(response => response.text())
