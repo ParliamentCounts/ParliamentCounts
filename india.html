@@ -1840,22 +1840,23 @@
     var N = MC.res.n, arr = entArr(MC.hist);
     if(!arr){ MC.hist = 'a:NDA'; arr = MC.res.nda; }
     var lo = 1e9, hi = -1; for(var i = 0; i < N; i++){ if(arr[i] < lo) lo = arr[i]; if(arr[i] > hi) hi = arr[i]; }
-    var bw = Math.max(1, Math.ceil((hi - lo + 1)/40)), b0 = lo - lo % bw, nb = Math.floor((hi - b0)/bw) + 1, bins = [];
+    var bw = 1, b0 = lo, nb = hi - lo + 1, bins = []; // one bar per seat total
     for(i = 0; i < nb; i++) bins.push(0);
     for(i = 0; i < N; i++) bins[Math.floor((arr[i] - b0)/bw)]++;
-    var d0 = Math.min(b0, MAJ) - 2, d1 = Math.max(b0 + nb*bw, MAJ + 1) + 2;
+    var near = hi >= MAJ - 25; // majority line only when some run gets close
+    var d0 = (near ? Math.min(b0, MAJ) : b0) - 2, d1 = (near ? Math.max(b0 + nb*bw, MAJ + 1) : b0 + nb*bw) + 2;
     var L = 10, Rr = 590, T = 22, B = 190, sx = (Rr - L)/(d1 - d0), mx = Math.max.apply(null, bins);
     function X(v){ return L + (v - d0)*sx; }
     var col = (MC.res && ents0(MC.hist)) || COLORS.OTH;
     var svg = '<line class="ax" x1="'+L+'" x2="'+Rr+'" y1="'+B+'" y2="'+B+'"/>';
     bins.forEach(function(c, j){
-      var bh = mx ? (B - T - 8)*c/mx : 0;
-      svg += '<rect class="b" data-j="'+j+'" x="'+X(b0 + j*bw)+'" y="'+(B-bh)+'" width="'+Math.max(bw*sx - (bw*sx > 3 ? 1 : 0), 1)+'" height="'+bh+'" fill="'+col+'"/>';
+      var bh = c ? Math.max((B - T - 8)*c/mx, 1) : 0; // rare totals stay visible
+      svg += '<rect class="b" data-j="'+j+'" x="'+X(b0 + j*bw)+'" y="'+(B-bh)+'" width="'+(sx*0.85)+'" height="'+bh+'" fill="'+col+'"/>';
     });
-    var step = [10,20,25,50,100].filter(function(s){ return (d1 - d0)/s <= 7; })[0] || 100;
-    for(var v = Math.ceil(d0/step)*step; v <= d1; v += step) svg += '<text x="'+X(v)+'" y="'+(B+16)+'" text-anchor="middle">'+v+'</text>';
+    var step = [1,2,5,10,20,25,50,100].filter(function(s){ return (d1 - d0)/s <= 7; })[0] || 100;
+    for(var v = Math.ceil(d0/step)*step; v <= d1; v += step) if(v >= 0) svg += '<text x="'+X(v + 0.425)+'" y="'+(B+16)+'" text-anchor="middle">'+v+'</text>';
     var mj = X(MAJ), anc = mj > 450 ? 'end' : 'start';
-    svg += '<line class="mj" x1="'+mj+'" x2="'+mj+'" y1="'+(T-8)+'" y2="'+B+'"/><text x="'+(mj + (anc === 'end' ? -5 : 5))+'" y="'+(T-10)+'" text-anchor="'+anc+'">majority '+MAJ+'</text>';
+    if(near) svg += '<line class="mj" x1="'+mj+'" x2="'+mj+'" y1="'+(T-8)+'" y2="'+B+'"/><text x="'+(mj + (anc === 'end' ? -5 : 5))+'" y="'+(T-10)+'" text-anchor="'+anc+'">majority '+MAJ+'</text>';
     var el = $('mc-hist'); el.innerHTML = svg; el.classList.remove('hov'); $('mc-tip').innerHTML = '';
     MC.bins = { bins:bins, b0:b0, bw:bw, d0:d0, sx:sx, L:L, N:N };
   }
