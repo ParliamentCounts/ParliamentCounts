@@ -102,7 +102,7 @@
     --line:#e2e5ec; --line2:#cdd2dd; --hover:#eef0f5; --track:#cfd5e0; --ring:rgba(45,91,216,.35);
     --pos:#15803d; --neg:#c62d22; --maj:#d9392c;
     --land:#c3cad6; --map-red:#d62828; --shade-base:#e4e7ee; --empty:#dde1e9;
-    --fh-free:#2f9e5c; --fh-partial:#e0a100; --fh-not:#d64545;
+    --tint:#e6e8ee; --fh-free:#2f9e5c; --fh-partial:#e0a100; --fh-not:#d64545;
     --nda:#e2872f; --india:#2E9BDE; --oth:#7d8496;
     color-scheme:light;
   }
@@ -112,7 +112,7 @@
       --line:#2a303c; --line2:#3b4354; --hover:#212733; --track:#5a6578; --ring:rgba(120,160,255,.45);
       --pos:#5fcf86; --neg:#f0766b; --maj:#f0675b;
       --land:#4b5467; --map-red:#e5484d; --shade-base:#2a303c; --empty:#2c3340;
-      --fh-free:#4cc27f; --fh-partial:#f0b429; --fh-not:#f0665b;
+      --tint:#242a37; --fh-free:#4cc27f; --fh-partial:#f0b429; --fh-not:#f0665b;
       color-scheme:dark;
     }
   }
@@ -121,7 +121,7 @@
     --line:#2a303c; --line2:#3b4354; --hover:#212733; --track:#5a6578; --ring:rgba(120,160,255,.45);
     --pos:#5fcf86; --neg:#f0766b; --maj:#f0675b;
     --land:#4b5467; --map-red:#e5484d; --shade-base:#2a303c; --empty:#2c3340;
-    --fh-free:#4cc27f; --fh-partial:#f0b429; --fh-not:#f0665b;
+    --tint:#242a37; --fh-free:#4cc27f; --fh-partial:#f0b429; --fh-not:#f0665b;
     color-scheme:dark;
   }
 
@@ -295,7 +295,8 @@
   .mc-row .nm{ display:flex; align-items:center; gap:8px; min-width:0; overflow-wrap:anywhere; }
   .mc-row .md{ text-align:center; font-weight:700; font-variant-numeric:tabular-nums; }
   .mc-row .rg{ text-align:center; font-variant-numeric:tabular-nums; min-width:0; }
-  .mc-row .rg b{ font-weight:600; font-size:12px; }
+  .mc-row .rg b{ display:inline-block; position:relative; transform:translateX(-50%); white-space:nowrap; font-weight:600; font-size:12px; }
+  .mc-row .rg{ text-align:left; }
   .mc-trk{ position:relative; height:8px; margin-top:6px; border-radius:99px; background:var(--track); opacity:1; }
   .mc-trk .f{ position:absolute; top:0; bottom:0; border-radius:99px; }
   .mc-trk .m{ position:absolute; top:-3px; bottom:-3px; width:2px; margin-left:-1px; border-radius:2px; background:var(--text); }
@@ -402,6 +403,31 @@
   .cbarmap{ display:flex; align-items:center; justify-content:center; gap:8px; margin:12px auto 0; font-size:12px; font-variant-numeric:tabular-nums; max-width:320px; }
   .cbarmap i{ flex:1; height:10px; border-radius:99px; border:1px solid var(--line2); }
 
+  /* mode toggle */
+  .modes{ background:var(--tint); border:1px solid var(--line2); border-radius:18px; padding:10px; }
+  .modes, .modeview{ display:flex; flex-direction:column; gap:14px; }
+  .modeview[hidden], .tabs[hidden]{ display:none; }
+  .modes .card{ margin:0; min-width:0; }
+  .toggle{ background:var(--card); border:1px solid var(--line2); border-radius:14px; padding:8px; box-shadow:0 2px 8px rgba(0,0,0,.08); }
+  .toggle-cap{ text-align:center; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600; margin:0 0 6px; }
+  .toggle-btns{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+  .toggle-btns button{ min-height:46px; padding:4px; font-size:1rem; font-weight:600; line-height:1.2; border:0; border-radius:10px; background:transparent; color:var(--muted); cursor:pointer; }
+  .toggle-btns button:hover{ background:var(--hover); }
+  .toggle-btns button[aria-selected="true"]{ background:var(--text); color:var(--card); }
+  .toggle-btns button:focus-visible{ outline:3px solid var(--ring); outline-offset:2px; }
+  @media (max-width:420px){ .toggle{ padding:8px 4px; } .toggle-btns button{ padding:4px 0; } .tbl th{ padding-left:3px; padding-right:3px; letter-spacing:0; } .tbl td{ padding-left:3px; padding-right:3px; } .tbl{ font-size:12px; } .tbl .pn{ gap:4px; } .mc-row{ grid-template-columns:minmax(0,1fr) 36px minmax(108px,1fr); gap:0 6px; } }
+
+  @media (max-width:560px){ .mc-row:not(.h) .nm{ grid-column:1/-1; } .mc-row:not(.h) .md{ grid-column:2; } }
+
+  /* probability map */
+  .mapbox{ transition:opacity .2s; }
+  .mapbox.busy{ opacity:.45; pointer-events:none; }
+  .pbar{ max-width:320px; margin:10px auto 0; font-size:11px; color:var(--muted); }
+  .pbar i{ display:block; height:10px; border-radius:99px; border:1px solid var(--line2); margin-bottom:3px; }
+  .pbar div{ display:flex; justify-content:space-between; }
+  .mnote{ text-align:center; font-size:12px; color:var(--muted); margin-top:12px; }
+  .tr.more{ color:var(--muted); }
+
   .sources{ margin:18px 0 0; text-align:center; font-size:11px; line-height:1.6; color:var(--muted); }
 
   :root{ padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); }
@@ -471,6 +497,15 @@
     <div class="btnrow"><button type="button" class="btn" id="reset-btn">Reset</button></div>
   </section>
 
+  <div class="modes">
+  <div class="toggle">
+    <div class="toggle-cap">Select model</div>
+    <div class="toggle-btns" id="mode-tabs" role="tablist" aria-label="Select model">
+      <button type="button" role="tab" id="tab-proj" data-mode="proj" aria-selected="true" aria-controls="view-proj">Projected results</button>
+      <button type="button" role="tab" id="tab-prob" data-mode="prob" aria-selected="false" aria-controls="view-prob" tabindex="-1">Probability model</button>
+    </div>
+  </div>
+  <div class="modeview" id="view-proj" role="tabpanel" aria-labelledby="tab-proj">
   <section class="card">
     <h2>Projected results</h2>
     <div class="seg"><div class="in" id="hemi-seg">
@@ -500,8 +535,8 @@
     <div class="cstat" id="cstat"></div>
   </section>
 
-  <section class="card">
-    <h2>Projected results map</h2>
+  <section class="card" id="map-card">
+    <h2 id="map-title">Projected results map</h2>
     <div class="tabs" id="view-seg">
       <button type="button" data-view="state" aria-pressed="true">States</button>
       <button type="button" data-view="const" aria-pressed="false">Constituencies</button>
@@ -525,6 +560,9 @@
     </div>
     <div id="map-legend"></div>
   </section>
+  </div>
+
+  <div class="modeview" id="view-prob" role="tabpanel" aria-labelledby="tab-prob" hidden>
 
   <section class="card" id="mc-card">
     <h2>Probability model</h2>
@@ -551,7 +589,6 @@
       </div>
       <div class="mc-sec">
         <div id="mc-tbl"></div>
-        <div class="mc-note">Median and 90% range of seats. Parties shown if they win seats in at least 5% of runs.</div>
       </div>
       <div class="mc-sec">
         <h3>Coalition majority chance</h3>
@@ -582,6 +619,9 @@
       </div>
     </div>
   </section>
+
+  </div>
+  </div>
 
   <p class="sources">Sources: Election Commission of India, 2024 Lok Sabha results (candidate-level counts and constituency boundaries as supplied with this model); party colours as supplied with the model, with extra distinct colours assigned to minor parties; alliance lines (NDA, INDIA, Others) per Wikipedia's member lists as of November 2026, with 2024 votes re-assigned to match; Constitution of India, arts. 81, 83 and 326; Britannica (2024 election dates); Freedom House, Freedom in the World 2026; UN World Population Prospects 2024; Natural Earth via world-atlas (world map); Flag Code of India specification (flag).</p>
 </div>
@@ -647,7 +687,7 @@
   });
 
   function tallyFromShares(nPct, iPct, oPct, opts){
-    var noise = opts && opts.noise, lean = opts && opts.lean;
+    var noise = opts && opts.noise, lean = opts && opts.lean, onSeat = opts && opts.onSeat;
     var seats = { NDA:0, INDIA:0, OTH:0 };
     var stateAgg = {}, stateBreak = {}, perSeatResult = [];
     var othParties = {}, ndaParties = {}, indiaParties = {};
@@ -685,6 +725,7 @@
         var wp = newWinner === 'NDA' ? x.np : newWinner === 'INDIA' ? x.ip : champName;
         var pm = newWinner === 'NDA' ? ndaParties : newWinner === 'INDIA' ? indiaParties : othParties;
         pm[wp] = (pm[wp]||0) + 1;
+        if(onSeat) onSeat(idx, newWinner, wp);
         return;
       }
 
@@ -1059,7 +1100,7 @@
     groups.forEach(function(g){
       var open = !!openAlliance[g.key];
       html += '<tr class="all" data-key="'+g.key+'"><td><span class="pn"><button type="button" class="exp" aria-expanded="'+open+'" aria-label="Show parties in '+g.key+'"></button>' +
-        '<span>'+g.label+'</span></span></td><td>'+fmt1(g.pct)+'%</td><td class="seats">'+g.seats+'</td><td>'+fmtDelta(g.seats-g.base)+'</td></tr>';
+        '<i class="sw" style="background:'+g.color+'"></i><span>'+g.label+'</span></span></td><td>'+fmt1(g.pct)+'%</td><td class="seats">'+g.seats+'</td><td>'+fmtDelta(g.seats-g.base)+'</td></tr>';
       g.list.forEach(function(p){
         tableParties.push({ name:p.name, bloc:g.bloc, seats:p.seats, pct:p.pct });
         if(!open) return;
@@ -1216,6 +1257,9 @@
   function updateMaps(){
     var t = lastTally;
     if(!mapPaths.length) buildMaps();
+    $('state-wrap').hidden = geo() !== 'state';
+    $('const-wrap').hidden = geo() !== 'const';
+    if(mode === 'prob'){ drawProbMap(); return; }
     var fills = [], legend = {}, order = [], vals = null, col = null;
     function use(label, color){ if(!(label in legend)){ legend[label] = color; order.push(label); } }
     var alli = level === 'alliance';
@@ -1289,6 +1333,7 @@
     [].forEach.call($('shades').children, function(c){ c.setAttribute('aria-pressed', decodeURIComponent(c.getAttribute('data-k')) === shade); });
   }
   function renderShades(){
+    if(mode === 'prob') return; // the probability map builds its own buttons
     var items = view === 'const' ? ['leader', 'gains'] : ['leader'];
     if(level === 'alliance') items = items.concat(['a:NDA','a:INDIA'], tableParties.filter(function(p){ return p.bloc === 'OTH' && p.seats > 0; }).map(function(p){ return 'p:'+p.name; }));
     else items = items.concat(tableParties.filter(function(p){ return p.seats > 0; }).map(function(p){ return 'p:'+p.name; }));
@@ -1303,23 +1348,145 @@
   }
   $('mode-seg').addEventListener('click', function(e){
     var b = e.target.closest('button'); if(!b) return;
-    level = b.getAttribute('data-k'); shade = 'leader';
+    level = b.getAttribute('data-k'); shade = 'leader'; syncShadeUI();
     renderShades(); updateMaps();
   });
   $('shades').addEventListener('click', function(e){
     var b = e.target.closest('button'); if(!b) return;
     var k = decodeURIComponent(b.getAttribute('data-k'));
+    if(mode === 'prob'){ pshade = k; updateMaps(); return; }
     shade = (shade === k) ? 'leader' : k; syncShadeUI(); updateMaps();
   });
   $('view-seg').addEventListener('click', function(e){
     var b = e.target.closest('button'); if(!b) return;
     view = b.getAttribute('data-view');
     [].forEach.call($('view-seg').children, function(c){ c.setAttribute('aria-pressed', c === b); });
-    $('state-wrap').hidden = view !== 'state';
-    $('const-wrap').hidden = view !== 'const';
     hideTip();
     renderShades();
     updateMaps();
+  });
+
+  // ---- probability map ----
+  var MAP_SEAT_ERR_MULT = 2; // extra seat-level error, used by the map's runs only
+  var mode = 'proj', pshade = 'ml';
+  function geo(){ return mode === 'prob' ? 'const' : view; }
+
+  function newMapData(){ return { wins:{}, anyParty:{}, anyUnit:{} }; }
+  function addWin(d, i, bloc, party, times){
+    var k = bloc + '|' + party;
+    (d.wins[k] || (d.wins[k] = new Uint16Array(TOTAL)))[i] += times;
+  }
+  // in how many runs did each party / alliance-view unit win at least one seat?
+  function addRunPresence(d, t, times){
+    var names = {}, units = {};
+    [['NDA',t.ndaParties],['INDIA',t.indiaParties],['OTH',t.othParties]].forEach(function(g){
+      Object.keys(g[1]).forEach(function(p){ names[p] = 1; units[g[0] === 'OTH' ? p : g[0]] = 1; });
+    });
+    Object.keys(names).forEach(function(p){ d.anyParty[p] = (d.anyParty[p] || 0) + times; });
+    Object.keys(units).forEach(function(p){ d.anyUnit[p] = (d.anyUnit[p] || 0) + times; });
+  }
+  // sum the recorded winners into the units shown at the current Alliance / Party level
+  function mapUnits(){
+    var R = MC.res, d = R.map, alli = level === 'alliance', U = {};
+    Object.keys(d.wins).forEach(function(k){
+      var cut = k.indexOf('|'), bloc = k.slice(0, cut), p = k.slice(cut + 1);
+      var bl = alli && bloc !== 'OTH', id = bl ? bloc : p;
+      var u = U[id] || (U[id] = { id:id, label:id === 'Independent' ? 'IND' : id, color:bl ? COLORS[bloc] : partyColor(p),
+        any:(alli ? d.anyUnit : d.anyParty)[id] || 0, c:new Uint16Array(TOTAL), total:0 });
+      var a = d.wins[k];
+      for(var i = 0; i < TOTAL; i++){ u.c[i] += a[i]; u.total += a[i]; }
+    });
+    return Object.keys(U).map(function(k){ return U[k]; }).sort(function(a,b){ return b.total - a.total || (a.id < b.id ? -1 : 1); });
+  }
+  function leaderOf(units, i){
+    var best = units[0];
+    units.forEach(function(u){ if(u.c[i] > best.c[i]) best = u; });
+    return best;
+  }
+  function tint(color, pct){ return 'color-mix(in srgb, '+color+' '+pct.toFixed(1)+'%, var(--empty))'; }
+  function pbarHtml(color, lo, labels){
+    return '<div class="pbar"><i style="background:linear-gradient(to right,'+tint(color,lo)+','+tint(color,100)+')"></i><div>' +
+      labels.map(function(l){ return '<span>'+l+'</span>'; }).join('') + '</div></div>';
+  }
+  function syncBusy(){ $('mapbox').classList.toggle('busy', mode === 'prob' && !!MC.busy); }
+  function drawProbMap(){
+    syncShadeUI(); syncBusy();
+    if(!MC.res){
+      $('shades').innerHTML = '';
+      mapPaths.forEach(function(p){ p.style.fill = 'var(--empty)'; });
+      $('map-legend').innerHTML = '<div class="mnote">Running the model\u2026</div>';
+      return;
+    }
+    var N = MC.res.n, units = mapUnits();
+    var listed = units.filter(function(u){ return u.any / N >= 0.005; });
+    var sel = listed.filter(function(u){ return u.id === pshade; })[0];
+    if(!sel) pshade = 'ml';
+    $('shades').innerHTML = ['ml'].concat(listed).map(function(u){
+      var k = u === 'ml' ? 'ml' : u.id;
+      var inner = u === 'ml' ? 'Most likely' : '<i class="dt" style="background:'+u.color+'"></i>'+esc(u.label);
+      return '<button type="button" class="btn" data-k="'+encodeURIComponent(k)+'" aria-pressed="'+(k === pshade)+'">'+inner+'</button>';
+    }).join('');
+    if(sel){
+      mapPaths.forEach(function(p, i){ p.style.fill = tint(sel.color, 10 + 90*sel.c[i]/N); });
+      $('map-legend').innerHTML = pbarHtml(sel.color, 10, ['0%','50%','100%']);
+    } else {
+      var lead = {};
+      mapPaths.forEach(function(p, i){
+        var u = leaderOf(units, i), q = u.c[i]/N;
+        lead[u.id] = (lead[u.id] || 0) + 1;
+        p.style.fill = tint(u.color, 22 + 78*Math.max(0, Math.min(1, (q - 1/3)*1.5)));
+      });
+      var items = units.filter(function(u){ return lead[u.id]; }).sort(function(a,b){ return lead[b.id] - lead[a.id]; });
+      $('map-legend').innerHTML = legendHtml(items.map(function(u){ return { label:esc(u.label), color:u.color }; })) +
+        pbarHtml('var(--text)', 22, ['Closer contest','Near-certain']);
+    }
+    refreshTip();
+  }
+  function fmtProb(c, N){
+    if(c === N) return '>99.9%';
+    var p = c/N;
+    return p < 0.0005 ? '<0.1%' : Math.min(99.9, 100*p).toFixed(1)+'%';
+  }
+  function probTip(i){
+    var N = MC.res.n, units = mapUnits(), top = leaderOf(units, i), small = 0;
+    var rows = units.filter(function(u){
+      if(u.c[i] > 0 && u.c[i]/N < 0.01) small++;
+      return u.c[i]/N >= 0.01;
+    }).sort(function(a,b){ return b.c[i] - a.c[i]; });
+    tipEl.classList.remove('wide');
+    var h = '<div class="tip-h">'+esc(SEATS[i].c)+'</div><div class="tip-b">';
+    rows.forEach(function(u){
+      h += '<div class="tr'+(u === top ? ' win' : '')+'"><div class="l"><i class="d" style="background:'+u.color+'"></i><span>'+esc(u.label)+'</span><em>'+esc(fmtProb(u.c[i], N))+'</em></div></div>';
+    });
+    if(small) h += '<div class="tr more">'+small+' other'+(small === 1 ? '' : 's')+' &lt;1%</div>';
+    return h + '</div>';
+  }
+
+  // ---- mode toggle ----
+  function setMode(m){
+    if(m === mode) return;
+    hideTip();
+    mode = m;
+    [].forEach.call($('mode-tabs').children, function(b){
+      var on = b.getAttribute('data-mode') === m;
+      b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
+    });
+    // reveal the destination first, then move the card, then redraw
+    $('view-proj').hidden = m !== 'proj';
+    $('view-prob').hidden = m !== 'prob';
+    $('view-' + m).appendChild($('map-card'));
+    $('map-title').textContent = m === 'prob' ? 'Constituency winner probabilities' : 'Projected results map';
+    $('view-seg').hidden = m === 'prob';
+    syncBusy(); renderShades(); updateMaps();
+    if(m === 'prob' && MC.res) mcHist();
+  }
+  $('mode-tabs').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(b) setMode(b.getAttribute('data-mode'));
+  });
+  $('mode-tabs').addEventListener('keydown', function(e){
+    var m = e.key === 'ArrowLeft' || e.key === 'Home' ? 'proj' : e.key === 'ArrowRight' || e.key === 'End' ? 'prob' : null;
+    if(!m) return;
+    e.preventDefault(); setMode(m); $('tab-' + m).focus();
   });
 
   // ---- tooltips (open on click) ----
@@ -1332,6 +1499,7 @@
   }
   function tipContent(){
     var t = lastTally, h;
+    if(mode === 'prob') return probTip(openTip.key);
     if(openTip.type === 'const'){
       var r = t.perSeatResult[openTip.key], x = SEATS[openTip.key];
       var rows = r.rows.filter(function(q){ return q.v >= 1 || q.p === r.party; }).sort(function(a,b){ return b.v - a.v; });
@@ -1499,12 +1667,14 @@
   function mcSchedule(){
     clearTimeout(MC.timer); MC.job++;
     $('mc-res').classList.add('stale');
+    MC.busy = true; syncBusy(); if(mode === 'prob') hideTip();
     MC.timer = setTimeout(mcStart, 500);
   }
   function mcStart(){
     var job = ++MC.job, N = MC.runs, sigma = MC.verr/100, serr = MC.serr;
     var raw = lastRaw, prog = $('mc-prog'), bar = prog.firstChild;
-    var res = { n:N, nda:new Int16Array(N), india:new Int16Array(N), oth:new Int16Array(N), parties:{} };
+    var res = { n:N, nda:new Int16Array(N), india:new Int16Array(N), oth:new Int16Array(N), parties:{}, map:newMapData() };
+    function finish(){ MC.res = res; MC.busy = false; mcRender(); syncBusy(); if(mode === 'prob') updateMaps(); }
     function store(r, t){
       res.nda[r] = t.seats.NDA; res.india[r] = t.seats.INDIA; res.oth[r] = t.seats.OTH;
       [['NDA',t.ndaParties],['INDIA',t.indiaParties],['OTH',t.othParties]].forEach(function(g){
@@ -1517,7 +1687,17 @@
     if(sigma === 0 && serr === 0){ // identical runs: compute the projection once and reuse it
       var t0 = tallyFromShares(raw.n, raw.i, raw.o, { lean:true });
       for(var r0 = 0; r0 < N; r0++) store(r0, t0);
-      MC.res = res; mcRender(); return;
+      tallyFromShares(raw.n, raw.i, raw.o, { lean:true, onSeat:function(i, bloc, p){ addWin(res.map, i, bloc, p, N); } });
+      addRunPresence(res.map, t0, N);
+      prog.classList.remove('on'); bar.style.width = '0';
+      finish(); return;
+    }
+    function runOnce(r, mult, onSeat){
+      var rnd = mulberry(r + 0x5EED1234);
+      var f = [raw.n, raw.i, raw.o].map(function(v){ return v * Math.exp(sigma * gauss(rnd)); });
+      var sum = f[0] + f[1] + f[2], k = sum > 0 ? 100/sum : 1;
+      var noise = serr > 0 ? function(base){ return mult * serr * Math.sqrt(Math.max(base, 0.5)/20) * gauss(rnd); } : null;
+      return tallyFromShares(f[0]*k, f[1]*k, f[2]*k, { lean:true, noise:noise, onSeat:onSeat });
     }
     var r = 0;
     prog.classList.add('on');
@@ -1525,17 +1705,15 @@
       if(job !== MC.job) return;
       var start = performance.now();
       while(r < N && performance.now() - start < 25){
-        var rnd = mulberry(r + 0x5EED1234);
-        var f = [raw.n, raw.i, raw.o].map(function(v){ return v * Math.exp(sigma * gauss(rnd)); });
-        var sum = f[0] + f[1] + f[2], k = sum > 0 ? 100/sum : 1;
-        var noise = serr > 0 ? function(base){ return serr * Math.sqrt(Math.max(base, 0.5)/20) * gauss(rnd); } : null;
-        store(r, tallyFromShares(f[0]*k, f[1]*k, f[2]*k, { lean:true, noise:noise }));
+        store(r, runOnce(r, 1));
+        // same seed and national scenario, wider seat-level error: only this pass records seats
+        addRunPresence(res.map, runOnce(r, MAP_SEAT_ERR_MULT, function(i, bloc, p){ addWin(res.map, i, bloc, p, 1); }), 1);
         r++;
       }
       bar.style.width = (100*r/N)+'%';
       if(r < N){ setTimeout(chunk, 0); return; }
       prog.classList.remove('on'); bar.style.width = '0';
-      MC.res = res; mcRender();
+      finish();
     }
     chunk();
   }
@@ -1565,6 +1743,13 @@
   }
   function hatch(c){ return 'repeating-linear-gradient(135deg,'+c+' 0 4px,color-mix(in srgb,'+c+' 30%,var(--card)) 4px 8px)'; }
 
+  function tableName(e){ // full names for the seat range table only; chips keep acronyms
+    if(e.key === 'a:NDA') return 'National Democratic Alliance (NDA)';
+    if(e.key === 'a:INDIA') return 'Indian National Developmental, Inclusive Alliance (INDIA)';
+    if(e.grp) return e.label;
+    var f = fullPartyName(e.label);
+    return f === e.label || e.label === 'Independent' ? f : f + ' (' + e.label + ')';
+  }
   function mcRender(){
     var R = MC.res; if(!R) return;
     $('mc-res').classList.remove('stale');
@@ -1598,8 +1783,9 @@
     ents.forEach(function(g){ scale = Math.max(scale, g.hi); g.parties.forEach(function(p){ scale = Math.max(scale, p.hi); }); });
     function rowHtml(e, cls, extra){
       var L = 100*e.lo/scale, W = Math.max(100*(e.hi-e.lo)/scale, 1.5);
-      return '<div class="mc-row '+cls+'"'+extra+'><div class="nm">'+(cls.indexOf('g') > -1 ? '<i class="mc-caret"></i>' : '')+'<i class="sw" style="background:'+e.color+'"></i><span>'+esc(e.label === 'Others' || !e.grp ? e.label : e.label)+'</span></div>' +
-        '<div class="md">'+Math.round(e.med)+'</div><div class="rg"><b>'+Math.round(e.lo)+'\u2013'+Math.round(e.hi)+'</b><div class="mc-trk"><div class="f" style="left:'+L+'%;width:'+W+'%;background:'+e.color+'"></div><div class="m" style="left:'+(100*e.med/scale)+'%"></div></div></div></div>';
+      var range = Math.round(e.lo)+'\u2013'+Math.round(e.hi), half = range.length/2; // keeps end labels inside the bar
+      return '<div class="mc-row '+cls+'"'+extra+'><div class="nm">'+(cls.indexOf('g') > -1 ? '<i class="mc-caret"></i>' : '')+'<i class="sw" style="background:'+e.color+'"></i><span>'+esc(tableName(e))+'</span></div>' +
+        '<div class="md">'+Math.round(e.med)+'</div><div class="rg"><b style="left:clamp('+half+'ch, '+(100*e.med/scale)+'%, calc(100% - '+half+'ch))">'+range+'</b><div class="mc-trk"><div class="f" style="left:'+L+'%;width:'+W+'%;background:'+e.color+'"></div><div class="m" style="left:'+(100*e.med/scale)+'%"></div></div></div></div>';
     }
     var h = '<div class="mc-row h"><div>Party</div><div style="text-align:center">Median</div><div style="text-align:center">90% range</div></div>';
     ents.forEach(function(g){
